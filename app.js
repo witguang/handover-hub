@@ -231,8 +231,8 @@
   }
 
   // ---------- modal helpers ----------
-  function showModal(m) { m.hidden = false; }
-  function hideModal(m) { m.hidden = true; }
+  function showModal(m) { m.hidden = false; m.style.display = "flex"; }
+  function hideModal(m) { m.hidden = true; m.style.display = "none"; }
 
   // ---------- project modal ----------
   function openProjectModal(cid, pid) {
