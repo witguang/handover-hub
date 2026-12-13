@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>交接工作区 · Handover Hub</title>
+  <meta name="description" content="按项目分类管理交接工作信息，随时复制给任意 Agent 或在新设备导入。本地存储、可导出导入。" />
+  <meta name="theme-color" content="#0e1017" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark">
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">🧭</div>
+        <div class="brand-txt">
+          <h1>交接工作区</h1>
+          <p class="sub">按项目分类记录交接信息 · 随时复制给任意 Agent，或在新设备/新电脑导入</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn" class="btn ghost icon-only" title="切换深色 / 浅色">🌙</button>
+        <button id="exportJsonBtn" class="btn ghost">导出 JSON</button>
+        <button id="exportMdBtn" class="btn ghost">导出 Markdown</button>
+        <button id="importBtn" class="btn ghost">导入</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden />
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <label class="search">
+        <span>🔍</span>
+        <input id="search" type="search" placeholder="搜索项目名 / 摘要 / 待办 / 注意事项…" />
+      </label>
+      <select id="statusFilter" class="select" title="按状态筛选">
+        <option value="">全部状态</option>
+        <option value="ongoing">进行中</option>
+        <option value="paused">暂停</option>
+        <option value="todo">待接手</option>
+        <option value="done">已完成</option>
+      </select>
+      <div class="spacer"></div>
+      <button id="addCategoryBtn" class="btn">＋ 分类</button>
+      <button id="addProjectBtn" class="btn primary">＋ 交接项目</button>
+    </div>
+
+    <main id="board" class="board"></main>
+
+    <footer class="foot">数据仅保存在本浏览器（localStorage）。用「导出 / 导入」或单卡「复制」在不同电脑、不同 Agent 之间迁移。</footer>
+  </div>
+
+  <!-- 项目编辑弹窗 -->
+  <div id="modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">新增交接项目</h2>
+        <button id="modalClose" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <form id="projectForm" class="form">
+        <input type="hidden" id="f_id" />
+        <div class="grid2">
+          <label>所属分类<select id="f_category" class="select"></select></label>
+          <label>状态<select id="f_status" class="select">
+            <option value="ongoing">进行中</option>
+            <option value="paused">暂停</option>
+            <option value="todo">待接手</option>
+            <option value="done">已完成</option>
+          </select></label>
+        </div>
+        <label>项目名<input id="f_name" required maxlength="80" placeholder="如：论文冲刺 PWA" /></label>
+        <label>一句话摘要<textarea id="f_summary" rows="2" placeholder="这个项目是什么、当前推进到哪一步"></textarea></label>
+        <div class="grid2">
+          <label>已完成 / 当前进度<textarea id="f_done" rows="4" placeholder="每行一条"></textarea></label>
+          <label>待办 / 下一步<textarea id="f_todo" rows="4" placeholder="每行一条"></textarea></label>
+        </div>
+        <label>注意事项 / 坑<textarea id="f_notes" rows="3" placeholder="接手前必须知道的"></textarea></label>
+        <label>关键文件 / 链接<textarea id="f_links" rows="3" placeholder="每行一个 URL 或文件路径"></textarea></label>
+        <div class="grid2">
+          <label>运行环境 / 依赖<textarea id="f_env" rows="3" placeholder="如 Node 22 / Python 3.11 / 静态无构建"></textarea></label>
+          <label>负责人 / 联系方式<input id="f_owner" maxlength="60" placeholder="选填" /></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="modalCancel" class="btn ghost">取消</button>
+          <button type="submit" class="btn primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 分类编辑弹窗 -->
+  <div id="catModal" class="modal-backdrop" hidden>
+    <div class="modal small" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+      <div class="modal-head">
+        <h2 id="catModalTitle">新增分类</h2>
+        <button id="catModalClose" class="icon-btn" type="button" aria-label="关闭">✕</button>
+      </div>
+      <form id="catForm" class="form">
+        <input type="hidden" id="c_id" />
+        <label>分类名称<input id="c_name" required maxlength="40" placeholder="如：Web 应用 / 数据项目 / 实验代码" /></label>
+        <label>标识颜色<input id="c_color" type="color" value="#6366f1" /></label>
+        <div class="modal-actions">
+          <button type="button" id="catCancel" class="btn ghost">取消</button>
+          <button type="submit" class="btn primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

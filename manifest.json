@@ -1,0 +1,14 @@
+{
+  "name": "交接工作区 · Handover Hub",
+  "short_name": "交接工作区",
+  "description": "按项目分类管理交接工作信息，本地存储、可导出导入，方便跨项目 / Agent / 电脑使用",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e1017",
+  "theme_color": "#0e1017",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
